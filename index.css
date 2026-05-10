@@ -1,0 +1,705 @@
+:root {
+  --color-bg: #0a0503; /* Deep, moody dark background */
+  --color-surface: #1a0f0a; /* Slightly lighter for cards/sections */
+  --color-primary: #d4af37; /* Soft gold for highlights */
+  --color-secondary: #8b1c1c; /* Deep romantic red */
+  --color-accent: #cc7000; /* Warm amber */
+  --color-text: #f5eedc; /* Soft off-white for readability */
+  --color-text-muted: #a89f91;
+  
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Outfit', sans-serif;
+  
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+a:hover {
+  color: var(--color-primary);
+}
+
+/* Base utility classes for the design system */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Gradient text utility */
+.text-gradient {
+  background: linear-gradient(45deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle glow utility for that 90s R&B sensual feel */
+.glow-effect {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+/* Navigation */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.logo a {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-item {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-secondary);
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(circle at center, #2e0c0c 0%, var(--color-bg) 70%);
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, transparent 50%, var(--color-bg) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeIn 1.5s ease-out;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 8vw, 5rem);
+  margin-bottom: 1rem;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 30px rgba(212, 175, 55, 0.2);
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--color-text-muted);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  font-style: italic;
+  padding: 0 1rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  border-radius: 30px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2), inset 0 0 10px rgba(212, 175, 55, 0.1);
+  transition: all 0.4s ease;
+}
+
+/* Refine button hover for mobile devices using media query */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+  }
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  padding: 0.6rem 2rem;
+  font-size: 0.9rem;
+  transition: all 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-outline:hover {
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+  }
+}
+
+.btn-outline.sold-out {
+  border-color: var(--color-text-muted);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section Headers */
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-header h2 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  margin-bottom: 1rem;
+}
+
+.section-header p {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+/* Music Section */
+.music-section {
+  padding: 6rem 1rem;
+}
+
+.music-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+.music-card {
+  background-color: var(--color-surface);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border: 1px solid rgba(212, 175, 55, 0.05);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .music-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(139, 28, 28, 0.2);
+    border-color: rgba(212, 175, 55, 0.3);
+  }
+}
+
+.album-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.album-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .music-card:hover .album-art img {
+    transform: scale(1.05);
+  }
+}
+
+.play-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(10, 5, 3, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .music-card:hover .play-overlay {
+    opacity: 1;
+  }
+}
+
+/* Show play button by default on mobile */
+@media (hover: none) {
+  .play-overlay {
+    opacity: 0.8;
+  }
+}
+
+.play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+  border-radius: 50%;
+  font-size: 1.5rem;
+  padding-left: 5px; /* Offset for triangle center */
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+  transition: transform 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .play-btn:hover {
+    transform: scale(1.1);
+  }
+}
+
+.track-info {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.track-title {
+  font-size: 1.4rem;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .music-card:hover .track-title {
+    color: var(--color-primary);
+  }
+}
+
+.track-year {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* Tour Section */
+.tour-section {
+  padding: 6rem 1rem;
+  background: linear-gradient(to bottom, var(--color-bg), var(--color-surface));
+}
+
+.tour-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.tour-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+  background-color: rgba(10, 5, 3, 0.5);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: 10px;
+  transition: all 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tour-item:hover {
+    background-color: rgba(26, 15, 10, 0.8);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.1);
+    transform: translateX(10px);
+  }
+}
+
+.tour-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  border-right: 1px solid rgba(212, 175, 55, 0.2);
+  padding-right: 2rem;
+}
+
+.tour-date .month {
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.tour-date .day {
+  font-size: 2.5rem;
+  font-family: var(--font-heading);
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.tour-details {
+  flex: 1;
+  padding: 0 2rem;
+}
+
+.tour-details .city {
+  font-size: 1.5rem;
+  color: var(--color-text);
+  margin-bottom: 0.3rem;
+  transition: color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tour-item:hover .tour-details .city {
+    color: var(--color-primary);
+  }
+}
+
+.tour-details .venue {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.tour-action {
+  min-width: 150px;
+  text-align: right;
+}
+
+/* About Section */
+.about-section {
+  padding: 6rem 1rem;
+  background: var(--color-surface);
+  position: relative;
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+}
+
+.about-image {
+  flex: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.about-content {
+  flex: 1;
+}
+
+.about-content h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 2rem;
+}
+
+.about-content .bio {
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* Merch Section */
+.merch-section {
+  padding: 6rem 1rem;
+}
+
+.merch-grid {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  flex-wrap: wrap;
+  margin-bottom: 6rem;
+}
+
+.merch-item {
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+}
+
+.merch-image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  background-color: var(--color-surface);
+}
+
+.merch-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .merch-item:hover .merch-image img {
+    transform: scale(1.05);
+  }
+}
+
+.merch-info h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.merch-info .price {
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+/* Newsletter Signup */
+.newsletter-signup {
+  background: linear-gradient(135deg, rgba(46, 12, 12, 0.4), rgba(10, 5, 3, 0.8));
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 15px;
+  padding: 4rem 2rem;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.newsletter-signup h3 {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  margin-bottom: 1rem;
+  color: var(--color-primary);
+}
+
+.newsletter-signup p {
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+.signup-form {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.signup-form input {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background-color: rgba(10, 5, 3, 0.6);
+  color: var(--color-text);
+  border-radius: 30px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.signup-form input:focus {
+  border-color: var(--color-primary);
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--color-surface);
+  padding: 4rem 1rem 2rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.footer-logo {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.social-links {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.social-links a {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.social-links a:hover {
+  color: var(--color-primary);
+}
+
+.copyright {
+  color: rgba(168, 159, 145, 0.5);
+  font-size: 0.9rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 900px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .nav-links {
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tour-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+    padding: 2rem 1rem;
+  }
+
+  .tour-date {
+    border-right: none;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding-right: 0;
+    padding-bottom: 1rem;
+    width: 100%;
+  }
+
+  .tour-details {
+    padding: 0;
+  }
+
+  .tour-action {
+    text-align: center;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tour-item:hover {
+      transform: translateY(-5px);
+    }
+  }
+
+  .signup-form {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-primary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .music-section, .tour-section, .about-section, .merch-section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+  }
+}
